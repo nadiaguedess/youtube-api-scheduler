@@ -27,9 +27,13 @@ PADROES_SEGREDO = [
     r"GOCSPX-[0-9A-Za-z_\-]{10,}",       # client secret
     r"[0-9]{8,}-[0-9a-z]{20,}\.apps\.googleusercontent\.com",  # client id
 ]
-# Exceções pontuais e esperadas: arquivo -> trechos removidos antes da checagem (só o copyright).
+# Exceções pontuais e esperadas: arquivo -> trechos removidos antes da checagem
+# (copyright e a identidade pública usada em links/crédito do README).
+_PUBLICO = [r"nadiaguedess", r"nadiagueds", r"Feito por N[aá]dia"]  # identidade pública do projeto (links e crédito)
 EXCECOES = {
     "LICENSE": [r"n[aá]dia guedes"],
+    "README.md": _PUBLICO,
+    "tests/test_repositorio.py": _PUBLICO,
 }
 NOMES_PROIBIDOS_DE_ARQUIVO = ("client_secret", "token", ".env", "credentials")
 NOMES_PERMITIDOS = {".env.example"}
@@ -56,7 +60,7 @@ def test_nenhum_termo_interno():
         if nome in IGNORAR_ARQS:
             continue
         conteudo = texto(caminho)
-        for permitido in EXCECOES.get(os.path.relpath(caminho, RAIZ), []):
+        for permitido in EXCECOES.get(os.path.relpath(caminho, RAIZ).replace(os.sep, "/"), []):
             conteudo = re.sub(permitido, "", conteudo, flags=re.IGNORECASE)
         for termo in PROIBIDOS:
             for m in re.finditer(termo, conteudo, flags=re.IGNORECASE):
