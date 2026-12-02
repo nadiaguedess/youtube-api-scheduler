@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,500
+Esta é uma legenda de exemplo.
+
+2
+00:00:02,500 --> 00:00:05,000
+Cada bloco tem número, tempo e texto.

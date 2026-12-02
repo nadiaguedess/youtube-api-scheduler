@@ -1,0 +1,46 @@
+# Segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+client_secret*.json
+credentials.json
+token*.json
+token.json
+*.token
+secrets.*
+
+# Config e estado locais
+config.toml
+agenda.json
+*.log
+lotes/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+.cursor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Mídia pesada
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a

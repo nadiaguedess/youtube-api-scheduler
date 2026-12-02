@@ -1,0 +1,29 @@
+# Configuração do youtube-api-scheduler. SEM SEGREDOS aqui.
+# Copie para config.toml e ajuste. Caminhos e credenciais vêm de variáveis de ambiente (.env).
+
+idioma = "pt-BR"                 # defaultLanguage, defaultAudioLanguage e idioma da legenda
+categoria_id = "27"              # 27 = Educação (conferido com videoCategories.list no envio real)
+regiao = "BR"                    # regionCode usado para conferir a categoria
+feito_para_criancas = false      # selfDeclaredMadeForKids
+conteudo_sintetico = false       # containsSyntheticMedia (true se o vídeo tem conteúdo gerado por IA)
+product_placement_pago = false   # paidProductPlacementDetails.hasPaidProductPlacement
+notificar_inscritos = false      # notifySubscribers
+incluir_hashtag_shorts = true    # acrescenta #Shorts no fim da descrição, se não houver
+site_obrigatorio = ""            # se preenchido (ex.: "meusite.com"), a descrição precisa conter esse texto
+
+canal_esperado_nome = ""         # opcional: trava o envio se o nome do canal for outro
+canal_esperado_id = ""           # preenchido pelo --autorizar após CONFIRMO (id de canal não é segredo)
+
+capa_modo = "auto"               # auto | sempre | nunca
+capa_max_mb = 2                  # regra interna (o limite da API é maior)
+legenda_modo = "auto"            # auto (envia o .srt se existir) | nunca
+legenda_nome = "Legenda"         # nome da faixa de legenda no YouTube
+
+padrao_video = "*.mp4"           # padrão do arquivo de vídeo dentro de cada episódio
+
+# Exemplo: terça, quinta e domingo às 19h. Troque pelos seus horários.
+slots = ["ter 19:00", "qui 19:00", "dom 19:00"]
+fuso = "America/Sao_Paulo"       # qualquer fuso IANA (ex.: "UTC", "Europe/Lisbon")
+margem_min = 15                  # horário explícito precisa estar pelo menos isto no futuro
+margem_auto_horas = 24           # no --agendar auto, só usa slots a partir de agora + estas horas
+max_duracao_s = 180              # aviso de duração para Shorts
